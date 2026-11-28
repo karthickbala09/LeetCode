@@ -1,19 +1,30 @@
 class Solution {
     public int trap(int[] height) {
-       int leftmax = height[0];
-       Stack<Integer> rightmax = new Stack<>();
-       rightmax.push(height[height.length-1]);
-       for(int i=height.length-2;i>=2;i--){
-        rightmax.push(Math.max(height[i],rightmax.peek()));
-       } 
-       int totwater = 0;
-       for(int i=1;i<height.length-1;i++){
-        int min = Math.min(rightmax.peek(),leftmax);
-        int unit = min-height[i];
-        totwater += Math.max(unit,0);
-        rightmax.pop();
-        leftmax = Math.max(leftmax,height[i]);
-       }
-       return totwater;
+    int lmax =0;
+    int rmax =0;
+    int i=0;
+    int j=height.length-1;
+    int res=0;
+    while(i<j){
+        if(height[i]<height[j]){
+            if(height[i]>=lmax){
+                lmax = height[i];
+            }
+            else{
+                res += lmax - height[i];
+            }
+            i++;
+        }
+        else{
+            if(height[j]>=rmax){
+                rmax = height[j];
+            }
+            else{
+                res+=rmax-height[j];
+            }
+            j--;
+        }
+    }
+    return res;
     }
 }
