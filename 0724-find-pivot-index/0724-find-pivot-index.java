@@ -1,22 +1,25 @@
 class Solution {
     public int pivotIndex(int[] nums) {
         int prefixsum[] = new int[nums.length];
-        prefixsum[0] = nums[0];
-        int sum = nums[0];
-        for(int i=1;i<nums.length;i++){
-           prefixsum[i] = nums[i]+prefixsum[i-1];
-           sum+=nums[i];
-        }
-        int lv = 0;
+        int sum=0;
         for(int i=0;i<nums.length;i++){
-            if(i==0){
-              lv =0;
-              if((sum-(lv+nums[i]))==lv) return i;
-            }
-            else if(prefixsum[i-1] == (sum-prefixsum[i])) return i;
-
+           sum+=nums[i];
+           prefixsum[i] = sum;
         }
-        return -1;
+        int ans =-1;
+        for(int i =0;i<nums.length;i++){
+            int left = 0,right =0;
+            if(i!=0){
+                left = prefixsum[i-1];
+            }
+            right = prefixsum[nums.length-1] - prefixsum[i];
+            if(left==right){
+                ans= i;
+                break;
+            }
+        }
+        return ans;
+        
 
         
     }
