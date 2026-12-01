@@ -6,8 +6,7 @@ class Solution {
         int count = 0;
         for(int i=0;i<nums.length;i++){
             sum+=nums[i];
-            int rem =sum%k;
-            if(rem <0) rem = ((sum%k)+k)%k;
+            int rem =((sum%k)+k)%k;
             if(map.containsKey(rem)){
                 count+=map.get(rem);
             }
