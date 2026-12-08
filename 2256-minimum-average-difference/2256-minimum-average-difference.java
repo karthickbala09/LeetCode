@@ -8,8 +8,6 @@ class Solution {
         sum += nums[i];
         prefix[i] = sum;
     }
-    System.out.println(Arrays.toString(prefix));
-    sum = 0;
     int res = 0;
     for(int i=0;i<n;i++){
         long d1 = prefix[i]/(i+1);
