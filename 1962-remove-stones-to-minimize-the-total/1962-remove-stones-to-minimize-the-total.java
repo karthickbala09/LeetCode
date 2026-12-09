@@ -6,7 +6,7 @@ class Solution {
         }
         while(k>0){
             int cur = pq.poll();
-            int sub = (int)Math.floor(cur/2);
+            int sub = cur/2;
             pq.add(cur-sub);
             k--;
         }
