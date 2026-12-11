@@ -16,7 +16,6 @@ class Solution {
             b=d;
             }
         }
-        System.out.println(count);
         return intervals.length-count;
 
     }
