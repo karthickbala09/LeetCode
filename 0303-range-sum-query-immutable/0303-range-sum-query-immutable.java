@@ -1,19 +1,20 @@
 class NumArray {
-    int arr[];
+    int res[];
     public NumArray(int[] nums) {
-        arr = new int[nums.length];
-        int sum =0;
-        for(int i=0;i<nums.length;i++){
-            sum+=nums[i];
-            arr[i] = sum;
-        }
+        res = new int[nums.length];
+        res = Arrays.copyOf(nums,nums.length);
+     
+      
+        
+        
     }
     
     public int sumRange(int left, int right) {
-        int sum = arr[right];
-        if(left!=0) sum-= arr[left-1];
+        int sum = 0;
+        while(left<=right){
+            sum+=res[left++];
+        }
         return sum;
-      
         
     }
 }
