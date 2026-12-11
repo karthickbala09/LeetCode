@@ -1,23 +1,18 @@
 class Solution {
     public int sumOddLengthSubarrays(int[] arr) {
-      int n = arr.length;
-        int prefix[] = new int[n];
-        int sum = 0;
-        for (int i = 0; i < n; i++) {
-            sum += arr[i];
+        int prefix[] = new int[arr.length];
+        int sum=0;
+        for(int i=0;i<arr.length;i++){
+            sum+=arr[i];
             prefix[i] = sum;
         }
-        
-        int sum2 = 0;
-        
-        // Ovvoru starting index 'leftp'-kum loop run pannanum
-        for (int leftp = 0; leftp < n; leftp++) {
-            for (int rightp = leftp; rightp < n; rightp++) {
-                if ((rightp - leftp + 1) % 2 == 1) {
-                    int left = (leftp == 0) ? 0 : prefix[leftp - 1];
-                    int right = prefix[rightp]; // Uncommented!
-                    
-                    sum2 += (right - left);
+        int sum2=0;
+        for(int lp=0;lp<arr.length;lp++){
+            for(int rp=lp;rp<arr.length;rp++){
+                if((rp-lp+1)%2!=0){
+                    int l = (lp==0)?0:prefix[lp-1];
+                    int r = prefix[rp];
+                    sum2+=(r-l);
                 }
             }
         }
