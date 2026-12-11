@@ -5,7 +5,13 @@ class Solution {
         int mid =nums[n/2];
         int res = 0;
         for(int i=0;i<n;i++){
-            res+=Math.abs(nums[i]-mid);
+            if(nums[i]<=mid){
+                res+=(mid-nums[i]);
+            }
+            else{
+                res+=(nums[i]-mid);
+            }
+           // res+=Math.abs(nums[i]-mid);
         }
         return res;
     }
