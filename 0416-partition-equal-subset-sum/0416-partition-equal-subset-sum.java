@@ -1,31 +1,27 @@
 class Solution {
     public boolean canPartition(int[] nums) {
-        int sum=0;
+        int sum =0;
         for(int v:nums) sum+=v;
         if(sum%2!=0) return false;
-        int n = nums.length;
-        int target = sum/2;
-        boolean[][] dp = new boolean[n][target+1];
-        dp[0][0]  = true;
-        for(int i=1;i<n;i++){
-            dp[i][0] = true;
-            for(int j=1;j<=target;j++){
-            boolean np = dp[i-1][j];
-            boolean p = (j >= nums[i]) && dp[i - 1][j - nums[i]];
-                dp[i][j] = np||p;
-            }
+        int s = sum/2;
+        int dp[][] = new int[nums.length][s+1];
+        for(int r[]:dp){
+            Arrays.fill(r,-1);
         }
-        return dp[n-1][target];
+        return rec(nums.length-1,s,nums,dp)==1;
        
     }
-    // public static int rec(int index,int target,int[] nums,int[][] dp){
-    //     if(target==0) return 1;
-    //     if(index==0) return nums[0]==target ? 1:0;
-    //     if(dp[index][target]!=-1) return dp[index][target];
-    //     int np = rec(index-1,target,nums,dp);
-    //     int p = 0;
-    //     if(nums[index]<=target) p = rec(index-1,target-nums[index],nums,dp);
-    //     return dp[index][target] = (np==1||p==1)?1:0;
+    public static int rec(int index,int sum,int[] nums,int[][] dp){
+        if(index==0){
+            if(nums[0]==sum) return 1;
+            else return 0;
+        }
+        if(dp[index][sum]!=-1) return dp[index][sum];
+        int np = rec(index-1,sum,nums,dp);
+        int p = 0;
+        if(nums[index]<=sum)  p = rec(index-1,sum-nums[index],nums,dp);
+        return  dp[index][sum] = (np==1||p==1)?1:0; 
 
-    // }
+    }
+   
 }
